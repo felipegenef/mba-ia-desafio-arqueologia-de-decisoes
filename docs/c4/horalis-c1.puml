@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+!include <C4/C4_Context>
+title Horalis | C1 · Contexto
+Person(staff, "Recepção e profissionais", "Equipe da clínica")
+Person(patient, "Paciente", "Consulta a agenda e recebe lembretes")
+System_Ext(mobile, "App do paciente", "Cliente externo da API")
+System(core, "Horalis", "Agenda das clínicas, painel, API e lembretes")
+System_Ext(meta, "WhatsApp Cloud API", "Meta")
+System_Ext(sms, "Twilio", "SMS")
+System_Ext(store, "Amazon S3", "Anexos privados")
+System_Ext(errors, "Sentry", "Monitoramento de exceções")
+Rel(staff, core, "Gerencia a agenda e os pacientes", "Web")
+Rel(patient, mobile, "Consulta, agenda e cancela")
+Rel(mobile, core, "Acessa a agenda do paciente", "REST /api/v1")
+Rel(core, store, "Armazena anexos", "API S3")
+Rel(staff, store, "Baixa por URL temporária", "HTTP(S)")
+Rel(core, errors, "Reporta exceções quando configurado", "HTTPS")
+Rel(core, meta, "Envia lembrete com aceite", "HTTPS")
+Rel(core, sms, "Solicita envio alternativo", "HTTPS")
+Rel(meta, patient, "Entrega lembrete", "WhatsApp")
+Rel(sms, patient, "Entrega lembrete", "SMS")
+@enduml
