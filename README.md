@@ -6,7 +6,7 @@
 
 Desafio do **MBA em Engenharia de Software com IA da Full Cycle**. A Horalis é um sistema de agendamento para clínicas. O exercício foi reconstruir por que a arquitetura mudou entre 2019 e 2025 e mostrar como ela funciona hoje, sem alterar a aplicação.
 
-Um exemplo resume o desafio. Em 2023, uma mensagem atribuiu a mudança do banco à redução de custos. A ata de 2022 registra outro motivo: uma atualização deixou clínicas sem acesso por até cinco horas. A conta caiu, mas a economia foi consequência. A [ADR-013](docs/adrs/ADR-013-schema-unico-com-escopo-por-tenant.md) mostra as duas versões e por que a ata prevaleceu.
+Um exemplo resume o desafio. Em 2023, uma mensagem atribuiu a mudança do banco à redução de custos. A ata de 2022 registra outro motivo: evitar novas falhas durante atualizações. Segundo o [postmortem](docs/postmortems/2022-04-12-deploy-travado.md), as últimas clínicas na ordem de migração ficaram mais de cinco horas sem acesso. A economia foi consequência. A [ADR-013](docs/adrs/ADR-013-schema-unico-com-escopo-por-tenant.md) mostra as duas versões e por que a ata prevaleceu.
 
 ## Como navegar
 
@@ -25,7 +25,7 @@ Usei o **GPT-6.3 Astra no OpenCode** para organizar hipóteses, confrontar fonte
 
 ## Prompts adaptados do enunciado
 
-As instruções abaixo condensam as etapas de investigação e revisão para permitir sua repetição.
+Estes dois prompts são adaptações das instruções do desafio e do trabalho realizado. Foram redigidos para repetir a investigação e a revisão, não como transcrições literais da sessão.
 
 ```text
 Para cada candidata, separe o que mudou, quando e por quê. Aponte commit,
@@ -47,8 +47,8 @@ ADRs, exija a mesma relação nos metadados.
 
 | Erro | Evidência e correção |
 |---|---|
+| A primeira versão da ADR-015 dizia que a integração com WhatsApp preservou o contrato do canal. | A auditoria independente apontou que `16d93d2` acrescentou `aceita(Paciente $paciente): bool` à [interface](app/Lembretes/CanalLembrete.php). Conferi o diff e corrigi a ADR: a abstração foi reaproveitada, mas o contrato mudou. |
 | O primeiro inventário não identificou o serviço `s3` pelo nome. | O filtro gerado aceitava letras, hífen e sublinhado, mas não dígitos. A imagem `adobe/s3mock` apareceu sem serviço associado. Repeti a leitura incluindo dígitos e registrei `s3` no HLD e no C2. |
-| O rascunho gerado a partir de `3f24942` dizia que um cancelamento enviava aviso externo. | [AvisarListaEspera](app/Listeners/AvisarListaEspera.php) atualiza `avisado_em` e grava log. Retirei a alegação de entrega externa e separei esse fluxo dos lembretes enviados pelo worker. |
 | A primeira busca por `sentry` não encontrou a chamada no handler. | A busca distinguia maiúsculas de minúsculas. [Handler](app/Exceptions/Handler.php) importa `Sentry` e chama `Integration::captureUnhandledException`. Corrigi a busca e incluí a integração condicionada à configuração. |
 
 ---
@@ -77,6 +77,8 @@ I checked current routes, models, jobs and Compose services before writing the r
 
 ## Adapted prompts
 
+These prompts adapt the assignment and the investigation into repeatable instructions. They are not verbatim transcripts of the session.
+
 ```text
 Separate what changed, when and why. Cite a commit, a file and a dated
 source. Screen each candidate before drafting. Explain conflicting accounts
@@ -91,6 +93,7 @@ integrations and historical reports. Match each graph edge to ADR metadata.
 
 ## AI errors caught during review
 
+- The first version of ADR-015 claimed the channel contract stayed unchanged. An independent review flagged `16d93d2`. I checked the diff: it added `aceita()` to the channel interface. The corrected record distinguishes reusing an abstraction from keeping its contract unchanged.
+
 - The inventory filter excluded digits and missed the `s3` service name. The orphaned S3Mock image exposed the mistake. Including digits restored the service in C2 and the HLD.
-- The draft inferred external waitlist delivery from `3f24942`. The listener only updates a timestamp and logs the event. The documents now distinguish this from worker delivery.
 - A case-sensitive search for `sentry` missed the handler integration. The `Sentry` import and exception capture call confirmed the configurable reporting path.

@@ -13,7 +13,7 @@ Manter somente a criptografia de disco não impediria leitura direta de tabelas.
 
 ## Decisão
 
-Usar casts `encrypted` para CPF do paciente e notas do agendamento. Manter `cpf_hash` por HMAC-SHA256 para comparação exata e converter dados existentes antes da unificação.
+Usar casts `encrypted` para CPF do paciente e notas do agendamento. Para a comparação exata, a ata de 20/05 especifica `cpf_hash` calculado por HMAC-SHA256 com chave própria. Converter os dados existentes antes da unificação.
 
 ## Consequências positivas
 

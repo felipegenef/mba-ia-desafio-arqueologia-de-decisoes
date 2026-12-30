@@ -6,7 +6,7 @@
 
 ## Contexto
 
-A arquitetura de 2019 colocava os serviços numa VPS. A data é a primeira confirmação explícita no canal: Rafael disse que a migração havia terminado na sexta anterior. **Needs Input:** data de aprovação e motivação original.
+A arquitetura de 2019 colocava os serviços numa VPS. Em 11/05/2021, `69b2887` preparou a aplicação para um balanceador, sem identificar o provedor. A data do registro é 07/06, quando Rafael confirmou no canal a conclusão da migração na sexta anterior. **Needs Input:** quando a equipe aprovou a mudança e qual foi a motivação original?
 
 ## Opções consideradas
 

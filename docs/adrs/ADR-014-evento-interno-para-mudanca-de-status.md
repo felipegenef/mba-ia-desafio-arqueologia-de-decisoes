@@ -5,7 +5,7 @@
 
 ## Contexto
 
-A mudança aparece no modelo e nos dois pontos de entrada HTTP. A data é a introdução do evento. **Needs Input:** qual problema levou a equipe a escolher eventos?
+Em `8aad4ed`, os controllers do painel e da API e o modelo de agendamento mudaram juntos. A data registra a introdução do evento. O listener de log veio dois dias depois (`9c5c3ab`); a reação da lista de espera só apareceu em 2023 (`3f24942`). Esses usos comprovam a evolução do mecanismo, não a intenção original. **Needs Input:** qual problema levou a equipe a escolher eventos?
 
 ## Opções consideradas
 

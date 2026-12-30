@@ -57,6 +57,16 @@ flowchart TD
     A15 -->|amends| A6
 ```
 
+## Por que manter três decisões com lacunas?
+
+Os 3 Es orientam a seleção abaixo. São critérios desta reconstrução, não motivos atribuídos à equipe original. Nas três ADRs, `Needs Input` sinaliza o que faltou nas fontes.
+
+| Registro | Estrutural: o que mudou? | Evidente: por que preservar o contexto? | Estável: o que persistiu? |
+|---|---|---|---|
+| [004 · Sentry](ADR-004-captura-de-excecoes-com-sentry.md) | O tratamento central de exceções passou a integrar um serviço externo (`2bc64ae`). | O [postmortem](../postmortems/2022-04-12-deploy-travado.md) atribui ao Sentry a detecção e o agrupamento das falhas, algo que o log local sozinho não explica. | A integração de 2019 aparece no incidente de 2022, na atualização de 2024 (`4e03756`) e no [handler atual](../../app/Exceptions/Handler.php). |
+| [009 · AWS](ADR-009-migracao-da-vps-para-aws.md) | A hospedagem mudou da VPS para aplicação e worker na AWS, com banco e Redis gerenciados. | Distinguir o ambiente relatado em produção do Compose local explica por que a equipe já dispunha de ElastiCache ao mover as sessões. | O [anúncio de 07/06/2021](../../contexto/slack/arquitetura.md) e a remoção do deploy antigo (`cad4e26`) são corroborados pela infraestrutura descrita no postmortem de 2022. Não se deduz daí a topologia exata de hoje. |
+| [014 · Evento de status](ADR-014-evento-interno-para-mudanca-de-status.md) | O modelo publica um evento comum ao painel e à API (`8aad4ed`). | Ler apenas os controllers não revela que um cancelamento também atualiza a lista de espera. | O log de 2022 (`9c5c3ab`) e a reação de 2023 (`3f24942`) continuam ligados ao mesmo evento no [provedor](../../app/Providers/EventServiceProvider.php). |
+
 ## Candidatos descartados
 
 O filtro dos 3 Es pergunta se a escolha muda a estrutura, se é evidente a necessidade de preservar seu motivo e se o compromisso é estável. Uma mudança duradoura, sozinha, não basta.

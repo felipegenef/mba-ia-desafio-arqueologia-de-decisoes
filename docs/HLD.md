@@ -60,7 +60,7 @@ Contratos verificados em [rotas web](../routes/web.php) e [rotas da API](../rout
 
 | Interface | Operações |
 |---|---|
-| Saúde | `GET /health` retorna JSON com status `ok`; não consulta as dependências. |
+| Saúde | `GET /health` retorna JSON com status `ok`. A rota não executa testes explícitos das dependências, mas passa pelo grupo `web`, que inicia a sessão com Redis por padrão. |
 | Painel | Login, logout, agenda, novo agendamento, mudança de status, upload e download, cadastro e busca de pacientes, profissionais e lista de espera. |
 | [REST v1](adrs/ADR-007-api-rest-versionada-na-url.md) | `POST /api/v1/auth/token` identifica a clínica pelo slug e autentica o paciente. |
 | API autenticada | Sob `/api/v1`: `GET /horarios`, `GET /agendamentos` (20 por página), `POST /agendamentos` inclusive para reagendar, `DELETE /agendamentos/{id}` para cancelar. |
@@ -89,4 +89,5 @@ CPF em `Paciente` e notas clínicas em `Agendamento` usam [criptografia de campo
 | Reserva concorrente | A API bloqueia o profissional dentro da transação. Em `app/Http/Controllers/AgendamentoController.php`, o painel verifica conflito e cria sem o mesmo bloqueio explícito. Não se pode generalizar a garantia da API. |
 | Envio repetido | O provedor pode aceitar a mensagem antes da gravação de `lembrete_enviado_em`. A trava de despacho não torna as duas operações atômicas. |
 | Falso sinal de entrega | O driver de log pode retornar sucesso sem comunicação externa. `avisado_em` da lista de espera também não é recibo de entrega. |
+| Dados pessoais nos logs | `app/Lembretes/Canais/LogCanal.php` grava telefone e mensagem integral. `app/Jobs/EnviarLembreteAgendamento.php` inclui clínica, profissional, horário e, quando disponível, link de teleconsulta. Quem tem acesso aos logs desse driver pode ler esses dados. Não há evidência de vazamento. |
 | Falha compartilhada | Redis concentra sessão, cache e fila. Um `ok` em `/health` não demonstra que Redis, PostgreSQL, objetos ou provedores estão disponíveis. |

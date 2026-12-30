@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O histórico mostra a inclusão de um serviço de monitoramento após a configuração do log diário. **Needs Input:** não há relato do problema que motivou a contratação. A data é a da integração.
+O commit `abd9fdd` configurou o log diário. Em 10/09, `2bc64ae` integrou o Sentry ao tratamento de exceções da aplicação. A data registra essa implementação. **Needs Input:** qual problema levou a equipe a adotar o serviço? Não há registro da deliberação original.
 
 ## Opções consideradas
 

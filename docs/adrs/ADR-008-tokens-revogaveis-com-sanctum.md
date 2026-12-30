@@ -14,7 +14,9 @@ JWT com lista de bloqueio ou expiração curta e renovação versus tokens opaco
 
 ## Decisão
 
-Usar Sanctum na API com emissão por dispositivo e persistência em banco. O painel mantém autenticação por sessão.
+Adotar Sanctum na API com um token por dispositivo e persistência em banco. O painel mantém autenticação por sessão.
+
+**Limite da implementação atual:** `app/Http/Controllers/Api/V1/AuthController.php` usa o dispositivo informado ou `app` como nome ao chamar `createToken()`. Essa emissão não invalida tokens anteriores de mesmo nome nem garante exclusividade por dispositivo.
 
 ## Consequências positivas
 

@@ -14,7 +14,7 @@ Manter SMS como principal, contratar um intermediário BSP ou usar a Cloud API d
 
 ## Decisão
 
-Tentar WhatsApp da Meta com aceite; sem aceite ou em falha, tentar SMS Twilio. A cadeia emenda a seleção de 2020 e preserva o contrato de canal.
+Tentar WhatsApp da Meta com aceite; sem aceite ou em falha, tentar SMS Twilio. A cadeia emenda a seleção de 2020. O job continua usando a abstração de canal, mas `16d93d2` ampliou o contrato em `app/Lembretes/CanalLembrete.php` com `aceita(Paciente $paciente): bool` para verificar se cada canal pode atender aquele paciente.
 
 ## Consequências positivas
 
